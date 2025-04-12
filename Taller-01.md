@@ -70,7 +70,7 @@ class RoleService:
 
 Patron Strategy
 
-Se aplicó el patrón Strategy para desacoplar la lógica de generación de códigos QR en el modelo Visita.
+## Se aplicó el patrón Strategy para desacoplar la lógica de generación de códigos QR en el modelo Visita.
 
 Decisión: Se eligió Strategy porque la generación del QR (que depende de datos dinámicos, como el ID del apartamento y la fecha actual) es una funcionalidad que puede variar en el futuro. Separarla en una clase (DefaultQRCodeStrategy) permite modificar o extender la forma de generar el QR sin afectar la lógica principal de Visita.
 
@@ -80,8 +80,8 @@ Documentación: El cambio esta hecho en usuarios/models.py; class Visita
 
 # Punto 5
 
-- Patrón CRUD con Vistas Genéricas (Django):
-### Se aplicó el patrón CRUD usando vistas basadas en clases para el modelo Usuario.
+Patrón CRUD con Vistas Genéricas (Django):
+## Se aplicó el patrón CRUD usando vistas basadas en clases para el modelo Usuario.
 
 Decisión: Se optó por usar las Generic Class-Based Views (ListView, CreateView, UpdateView, DeleteView) porque encapsulan y centralizan la lógica común de validación, redirección y manejo del objeto, lo que reduce el código repetitivo presente en las vistas basadas en funciones originales.
 
