@@ -6,7 +6,7 @@ Repositorio: https://github.com/pipesama500/taller_topicos.git
 La usabilidad refiriendose a la facilidad con la que el usuario interactua con el sistema, concluimos que la estructura del proyecto Django es estándar y fácil de entender. Pero, sería útil revisar si las vistas y formularios de la aplicación son realmente intuitivos para el usuario final. Por ejemplo, se podrían incluir mensajes de validación o algún tipo de feedback visual para hacer la experiencia más fluida, ademas la parte estetica tiene potencial de mejora.
 ## Compatibilidad
 La compatibilidad entendida como el funcionamiento del sistema en diferentes entornos (desarrollo, base de datos, etc), el proyecto tiene una configuracion facil de adaptar a los diferentes entornos, por ejemplo aunque el proyecto utilice sqlite el proyecto deberia ser facilmente adaptable a otros entornos de base de datos (MySQL o PostgreSQL) debido a que esto es standar en Djando.
-## Rendimienro
+## Rendimiento
 El rendimiento del proyecto puede mejorar si utilizamos caché para las vistas que se acceden con más frecuencia. Además, podemos optimizar el uso de las bases de datos mediante consultas más eficientes.
 ## Seguridad
 El proyecto hace uso de django.contrib.auth para manejar la gestión de usuarios, lo que incluye medidas de seguridad básicas como el hashing de contraseñas. Sin embargo, si el proyecto va a estar en producción, es crucial configurar DEBUG=False, definir ALLOWED_HOSTS y asegurarse de que todas las rutas y formularios estén protegidos contra CSRF y XSS.
@@ -72,45 +72,48 @@ Patron Strategy
 
 ## Se aplicó el patrón Strategy para desacoplar la lógica de generación de códigos QR en el modelo Visita.
 
-Decisión: Se eligió Strategy porque la generación del QR (que depende de datos dinámicos, como el ID del apartamento y la fecha actual) es una funcionalidad que puede variar en el futuro. Separarla en una clase (DefaultQRCodeStrategy) permite modificar o extender la forma de generar el QR sin afectar la lógica principal de Visita.
+**Decisión**: Se eligió Strategy porque la generación del QR (que depende de datos dinámicos, como el ID del apartamento y la fecha actual) es una funcionalidad que puede variar en el futuro. Separarla en una clase (DefaultQRCodeStrategy) permite modificar o extender la forma de generar el QR sin afectar la lógica principal de Visita.
 
-Mejora: Se centraliza y reutiliza el código de generación (realizando el proceso en un módulo aparte, qr_strategy.py), lo que reduce la duplicación y facilita futuras adaptaciones.
+**Mejora**: Se centraliza y reutiliza el código de generación (realizando el proceso en un módulo aparte, qr_strategy.py), lo que reduce la duplicación y facilita futuras adaptaciones.
 
-Documentación: El cambio esta hecho en usuarios/models.py; class Visita
+**Documentación**: El cambio esta hecho en usuarios/models.py; class Visita
 
 # Punto 5
 
-Patrón CRUD con Vistas Genéricas (Django):
+## 1. Patrón CRUD con Vistas Genéricas (Django):
 ## Se aplicó el patrón CRUD usando vistas basadas en clases para el modelo Usuario.
 
-Decisión: Se optó por usar las Generic Class-Based Views (ListView, CreateView, UpdateView, DeleteView) porque encapsulan y centralizan la lógica común de validación, redirección y manejo del objeto, lo que reduce el código repetitivo presente en las vistas basadas en funciones originales.
+**Decisión**: Se optó por usar las Generic Class-Based Views (ListView, CreateView, UpdateView, DeleteView) porque encapsulan y centralizan la lógica común de validación, redirección y manejo del objeto, lo que reduce el código repetitivo presente en las vistas basadas en funciones originales.
 
-Mejora: La aplicación de este patrón organiza las operaciones de creación, lectura, actualización y eliminación de usuarios de forma uniforme y clara. Con ello se logra una URL estructurada (Department Store URLs) y mayor facilidad para mantener y escalar la funcionalidad, ya que solo se deben modificar métodos específicos en caso de cambios en la lógica de negocios.
+**Mejora**: La aplicación de este patrón organiza las operaciones de creación, lectura, actualización y eliminación de usuarios de forma uniforme y clara. Con ello se logra una URL estructurada (Department Store URLs) y mayor facilidad para mantener y escalar la funcionalidad, ya que solo se deben modificar métodos específicos en caso de cambios en la lógica de negocios.
 
-Documentación: El cambio esta hecho en views.py, en el area propia de Usuario
+**Documentación**: El cambio esta hecho en views.py, en el area propia de Usuario
 
 
-### Se ha actualizado el archivo usuarios/urls.py para reflejar la nueva estructura Department Store URL
+## Department Store URL para las rutas
 
-## Decision
-Reutilización y Reducir Código Duplicado:
-Detalles de este enfoque
+### 1. Elección del Patrón Department Store
 
-Estructura por recursos:
+ **Contexto:** La aplicación maneja múltiples áreas (autenticación, dashboards, portero, residente, anuncios, etc.) donde cada rol requiere funcionalidades específicas.
+    
+**Razones para elegir este patrón:**
 
-usuarios/ → “sección” o resource para usuarios.
+**Separación de Responsabilidades:** Permite agrupar rutas y vistas por departamentos (por ejemplo, `portero/` y `residente/`), lo que simplifica la localización y actualización del código.
 
-create/, <int:pk>/edit/, <int:pk>/delete/ → subrutas dentro de usuarios.
+**Escalabilidad:** Facilita la incorporación de nuevas funcionalidades sin afectar otros departamentos.
 
-Agrupar por roles: Se ve en las rutas de portero/... y residente/..., que actúan como “subsecciones”.
+**Gestión de Permisos:** Agrupar rutas por rol mejora el control de acceso, permitiendo aplicar políticas de autorización específicas para cada módulo.
 
-Eliminación de verbos en la raíz: En vez de editar/5/ a secas, se pasa a usuarios/5/edit/, lo cual ilustra la jerarquía <resource>/<id>/<acción>.
+### 2. Mejoras en la Implementación
 
-## Mantenibilidad:
-Al centralizar la lógica en clases especializadas, si en el futuro necesitas cambiar el comportamiento (por ejemplo, agregar validaciones adicionales o modificar la respuesta), solo debes modificar la vista correspondiente.
+**Modularización:**
+Cada "departamento" cuenta con sus propias rutas y vistas, facilitando el mantenimiento y la colaboración entre equipos.
 
-## Claridad y Organización:
-Separar las funcionalidades por operación (listar, detallar, crear, actualizar y eliminar) mejora la legibilidad del código y facilita la localización de errores o la ampliación de funcionalidades.
+**Aislamiento:** Los cambios en una sección (por ejemplo, dashboard del portero) no impactan otras áreas, reduciendo la posibilidad de errores.
+    
+**Seguridad:** Las rutas organizadas por roles simplifican la aplicación de controles y decoradores de autorización.
+    
 
-## Documentacion: 
-Los cambios se encuentran en usuarios/urs.py
+### 3. Documentación en el Repositorio
+
+**Comentarios en el Código:** Comentarios que explican la aplicación del patrón en el archivo `urls.py`, aclarando la organización según roles.
