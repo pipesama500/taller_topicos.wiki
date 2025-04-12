@@ -90,7 +90,7 @@ Mejora: La aplicación de este patrón organiza las operaciones de creación, le
 Documentación: El cambio esta hecho en views.py, en el area propia de Usuario
 
 
-- Se ha actualizado el archivo usuarios/urls.py para reflejar la nueva estructura Department Store URL
+##Se ha actualizado el archivo usuarios/urls.py para reflejar la nueva estructura Department Store URL
 
 ## Decision
 Reutilización y Reducir Código Duplicado:
