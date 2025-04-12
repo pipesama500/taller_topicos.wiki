@@ -65,3 +65,52 @@ class RoleService:
     def assign_role(self, user_id: int, role_id: int):
         self.role_manager.assign_role_to_user(user_id, role_id)
 ```
+
+# Punto 4
+
+Patron Strategy
+
+Se aplicó el patrón Strategy para desacoplar la lógica de generación de códigos QR en el modelo Visita.
+
+Decisión: Se eligió Strategy porque la generación del QR (que depende de datos dinámicos, como el ID del apartamento y la fecha actual) es una funcionalidad que puede variar en el futuro. Separarla en una clase (DefaultQRCodeStrategy) permite modificar o extender la forma de generar el QR sin afectar la lógica principal de Visita.
+
+Mejora: Se centraliza y reutiliza el código de generación (realizando el proceso en un módulo aparte, qr_strategy.py), lo que reduce la duplicación y facilita futuras adaptaciones.
+
+Documentación: El cambio esta hecho en usuarios/models.py; class Visita
+
+# Punto 5
+
+- Patrón CRUD con Vistas Genéricas (Django):
+### Se aplicó el patrón CRUD usando vistas basadas en clases para el modelo Usuario.
+
+Decisión: Se optó por usar las Generic Class-Based Views (ListView, CreateView, UpdateView, DeleteView) porque encapsulan y centralizan la lógica común de validación, redirección y manejo del objeto, lo que reduce el código repetitivo presente en las vistas basadas en funciones originales.
+
+Mejora: La aplicación de este patrón organiza las operaciones de creación, lectura, actualización y eliminación de usuarios de forma uniforme y clara. Con ello se logra una URL estructurada (Department Store URLs) y mayor facilidad para mantener y escalar la funcionalidad, ya que solo se deben modificar métodos específicos en caso de cambios en la lógica de negocios.
+
+Documentación: El cambio esta hecho en views.py, en el area propia de Usuario
+
+
+- Se ha actualizado el archivo usuarios/urls.py para reflejar la nueva estructura Department Store URL
+
+## Decision
+Reutilización y Reducir Código Duplicado:
+Detalles de este enfoque
+
+Estructura por recursos:
+
+usuarios/ → “sección” o resource para usuarios.
+
+create/, <int:pk>/edit/, <int:pk>/delete/ → subrutas dentro de usuarios.
+
+Agrupar por roles: Se ve en las rutas de portero/... y residente/..., que actúan como “subsecciones”.
+
+Eliminación de verbos en la raíz: En vez de editar/5/ a secas, se pasa a usuarios/5/edit/, lo cual ilustra la jerarquía <resource>/<id>/<acción>.
+
+## Mantenibilidad:
+Al centralizar la lógica en clases especializadas, si en el futuro necesitas cambiar el comportamiento (por ejemplo, agregar validaciones adicionales o modificar la respuesta), solo debes modificar la vista correspondiente.
+
+## Claridad y Organización:
+Separar las funcionalidades por operación (listar, detallar, crear, actualizar y eliminar) mejora la legibilidad del código y facilita la localización de errores o la ampliación de funcionalidades.
+
+## Documentacion: 
+Los cambios se encuentran en usuarios/urs.py
