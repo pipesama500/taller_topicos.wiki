@@ -76,7 +76,7 @@ Patron Strategy
 
 **Mejora**: Se centraliza y reutiliza el código de generación (realizando el proceso en un módulo aparte, qr_strategy.py), lo que reduce la duplicación y facilita futuras adaptaciones.
 
-**Documentación**: El cambio esta hecho en usuarios/models.py; class Visita
+**Documentación: El cambio esta hecho en usuarios/models.py; class Visita**
 
 # Punto 5
 
@@ -87,7 +87,7 @@ Patron Strategy
 
 **Mejora**: La aplicación de este patrón organiza las operaciones de creación, lectura, actualización y eliminación de usuarios de forma uniforme y clara. Con ello se logra una URL estructurada (Department Store URLs) y mayor facilidad para mantener y escalar la funcionalidad, ya que solo se deben modificar métodos específicos en caso de cambios en la lógica de negocios.
 
-**Documentación**: El cambio esta hecho en views.py, en el area propia de Usuario
+**Documentación: El cambio esta hecho en views.py, en el area propia de Usuario**
 
 
 ## Department Store URL para las rutas
